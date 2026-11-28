@@ -1,58 +1,77 @@
+
 package com.gridpulse.usageservice.entity;
-	import jakarta.persistence.*;
 
-	@Entity
-	@Table(name = "usage_records")
-	public class Usage {
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.PositiveOrZero;
 
-	    @Id
-	    @GeneratedValue(strategy = GenerationType.IDENTITY)
-	    private Long id;
+@Entity
+@Table(name = "usage_records")
+public class Usage {
 
-	    private String meterNumber;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	    private String username;
+    @NotBlank(message = "Meter number is required")
+    @Pattern(
+        regexp = "^M[0-9]+$",
+        message = "Meter number must start with M followed by numbers only (Example: M101)"
+    )
+    private String meterNumber;
 
-	    private Double unitsConsumed;
+    @NotBlank(message = "Username is required")
+    private String username;
 
-	    private String date;
+    @NotNull(message = "Units consumed is required")
+    @PositiveOrZero(message = "Units consumed cannot be negative")
+    private Double unitsConsumed;
 
-	    public Usage() {
-	    }
+    @NotBlank(message = "Date is required")
+    @Pattern(
+        regexp = "^\\d{4}-\\d{2}-\\d{2}$",
+        message = "Date must be in YYYY-MM-DD format"
+    )
+    private String date;
 
-	    public Long getId() {
-	        return id;
-	    }
+    public Usage() {
+    }
 
-	    public String getMeterNumber() {
-	        return meterNumber;
-	    }
+    public Long getId() {
+        return id;
+    }
 
-	    public void setMeterNumber(String meterNumber) {
-	        this.meterNumber = meterNumber;
-	    }
+    public String getMeterNumber() {
+        return meterNumber;
+    }
 
-	    public String getUsername() {
-	        return username;
-	    }
+    public void setMeterNumber(String meterNumber) {
+        this.meterNumber = meterNumber;
+    }
 
-	    public void setUsername(String username) {
-	        this.username = username;
-	    }
+    public String getUsername() {
+        return username;
+    }
 
-	    public Double getUnitsConsumed() {
-	        return unitsConsumed;
-	    }
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
-	    public void setUnitsConsumed(Double unitsConsumed) {
-	        this.unitsConsumed = unitsConsumed;
-	    }
+    public Double getUnitsConsumed() {
+        return unitsConsumed;
+    }
 
-	    public String getDate() {
-	        return date;
-	    }
+    public void setUnitsConsumed(Double unitsConsumed) {
+        this.unitsConsumed = unitsConsumed;
+    }
 
-	    public void setDate(String date) {
-	        this.date = date;
-	    }
-	}
+    public String getDate() {
+        return date;
+    }
+
+    public void setDate(String date) {
+        this.date = date;
+    }
+}
