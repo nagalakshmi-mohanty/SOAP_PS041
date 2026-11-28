@@ -1,3 +1,4 @@
+
 package com.gridpulse.usageservice;
 
 import org.springframework.boot.SpringApplication;
