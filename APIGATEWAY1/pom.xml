@@ -73,6 +73,15 @@
 			<artifactId>spring-boot-starter-actuator-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+		
+		<!--loadbalancing-->
+		
+		<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+</dependency>
+		
+		
 	</dependencies>
 	<dependencyManagement>
 		<dependencies>
